@@ -1,7 +1,11 @@
 import axios from 'axios';
 
 // Backend URL. Change this if your backend runs on a different port.
-const api = axios.create({ baseURL: 'https://personalexpensebackend.onrender.com' });
+const api = axios.create({
+  baseURL:
+    (import.meta.env.VITE_API_BASE_URL || 'https://personalexpensebackend.onrender.com').replace(/\/$/, '') +
+    '/api/expenses',
+});
 
 export const getExpenses = () => api.get('/').then((r) => r.data);
 export const getExpense = (id) => api.get(`/${id}`).then((r) => r.data);
