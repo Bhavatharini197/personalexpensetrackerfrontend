@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Backend URL. Change this if your backend runs on a different port.
-const api = axios.create({ baseURL: 'http://localhost:5000/api/expenses' });
+const api = axios.create({ baseURL: 'https://personalexpensebackend.onrender.com' });
 
 export const getExpenses = () => api.get('/').then((r) => r.data);
 export const getExpense = (id) => api.get(`/${id}`).then((r) => r.data);
